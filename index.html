@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Poridhi.io User Manual</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple-dark: #1a0533;
+      --purple-mid:  #2d1060;
+      --purple-main: #6b21a8;
+      --purple-accent: #a855f7;
+      --purple-light: #e9d5ff;
+      --white: #ffffff;
+      --text-muted: #c4b5fd;
+      --card-bg: rgba(109,33,168,0.12);
+      --border: rgba(168,85,247,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--purple-dark);
+      color: var(--white);
+      line-height: 1.75;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #0f0020 0%, #2d1060 60%, #1a0533 100%);
+      padding: 60px 24px 50px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 70%);
+      top: -100px; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--white);
+    }
+    .logo span { color: var(--purple-accent); }
+    header p {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+    .badge-manual {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(168,85,247,0.2);
+      border: 1px solid var(--purple-accent);
+      color: var(--purple-accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: rgba(26,5,51,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav::-webkit-scrollbar { height: 3px; }
+    nav::-webkit-scrollbar-thumb { background: var(--purple-accent); }
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 14px 14px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    nav a:hover { color: var(--purple-accent); border-bottom-color: var(--purple-accent); }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 0 20px 80px;
+    }
+
+    /* ── SECTION ── */
+    section {
+      background: linear-gradient(135deg, rgba(45,16,96,0.5), rgba(26,5,51,0.8));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 38px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(180deg, var(--purple-accent), var(--purple-main));
+      border-radius: 4px 0 0 4px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--purple-accent);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--purple-light);
+      margin: 22px 0 10px;
+    }
+
+    p { margin-bottom: 14px; color: #d8b4fe; }
+
+    strong { color: var(--white); }
+
+    a { color: var(--purple-accent); }
+
+    /* ── STEP LIST ── */
+    .step-list { list-style: none; padding: 0; counter-reset: steps; }
+    .step-list li {
+      counter-increment: steps;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+      padding: 14px 18px;
+      background: rgba(168,85,247,0.08);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #e9d5ff;
+    }
+    .step-list li::before {
+      content: counter(steps);
+      background: var(--purple-accent);
+      color: white;
+      min-width: 26px; height: 26px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── BULLET LIST ── */
+    .bullet-list { list-style: none; padding: 0; }
+    .bullet-list li {
+      padding: 8px 14px 8px 36px;
+      margin-bottom: 8px;
+      position: relative;
+      color: #e9d5ff;
+      background: rgba(168,85,247,0.06);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .bullet-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 12px;
+      color: var(--purple-accent);
+      font-size: 0.9rem;
+    }
+
+    /* ── CARD GRID ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .card {
+      background: rgba(168,85,247,0.1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--purple-accent); }
+    .card-title { font-weight: 700; color: var(--purple-accent); font-size: 0.88rem; margin-bottom: 4px; }
+    .card-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ── TABLE ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.88rem;
+    }
+    thead tr { background: rgba(107,33,168,0.6); }
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--purple-light);
+      border-bottom: 1px solid var(--purple-accent);
+    }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    tbody tr:hover { background: rgba(168,85,247,0.1); }
+    tbody td { padding: 11px 16px; color: #e9d5ff; vertical-align: top; }
+    tbody td:first-child { font-weight: 600; color: var(--purple-accent); white-space: nowrap; }
+
+    /* ── SCREENSHOT ── */
+    .screenshot {
+      margin: 20px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+    .screenshot img {
+      width: 100%;
+      display: block;
+    }
+    .screenshot-label {
+      background: rgba(107,33,168,0.4);
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── FLOW BOX (for sections with no image) ── */
+    .flow-box {
+      background: rgba(168,85,247,0.07);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 16px 0;
+      color: #d8b4fe;
+      font-size: 0.9rem;
+    }
+
+    /* ── PANEL SPLIT ── */
+    .panel-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0;
+    }
+    @media (max-width: 600px) { .panel-split { grid-template-columns: 1fr; } }
+    .panel-box {
+      background: rgba(168,85,247,0.08);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .panel-box h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--purple-accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-box ul { list-style: none; padding: 0; }
+    .panel-box ul li {
+      font-size: 0.85rem;
+      color: #d8b4fe;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(168,85,247,0.1);
+    }
+    .panel-box ul li:last-child { border-bottom: none; }
+
+    /* ── TIP BOX ── */
+    .tip-box {
+      background: rgba(234,179,8,0.08);
+      border: 1px solid rgba(234,179,8,0.3);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+    .tip-box li {
+      list-style: none;
+      color: #fde68a;
+      padding: 6px 0;
+      font-size: 0.92rem;
+    }
+    .tip-box li::before { content: '💡 '; }
+
+    /* ── SUPPORT ── */
+    .support-box {
+      background: rgba(34,197,94,0.08);
+      border: 1px solid rgba(34,197,94,0.25);
+      border-radius: 10px;
+      padding: 22px;
+      text-align: center;
+      color: #86efac;
+    }
+
+    /* ── CODE ── */
+    code {
+      background: rgba(168,85,247,0.2);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.88em;
+      color: var(--purple-light);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 0.8rem;
+      color: rgba(196,181,253,0.4);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">P<span>◉</span>ridhi.io</div>
+  <p>Hands-on Learning Platform for DevOps, AWS, Kubernetes & more</p>
+  <div class="badge-manual">User Manual</div>
+</header>
+
+<nav>
+  <a href="#intro">Introduction</a>
+  <a href="#login">Login</a>
+  <a href="#landing">Landing Page</a>
+  <a href="#navbar">Navbar</a>
+  <a href="#labs">Labs</a>
+  <a href="#courses">Courses</a>
+  <a href="#mycourses">My Courses</a>
+  <a href="#entering">Enter Lab Group</a>
+  <a href="#selecting">Select a Lab</a>
+  <a href="#interface">Lab Interface</a>
+  <a href="#devenv">Dev Environment</a>
+  <a href="#tips">Tips</a>
+  <a href="#support">Support</a>
+</nav>
+
+<main>
+
+  <!-- Introduction -->
+  <section id="intro">
+    <h2>Introduction</h2>
+    <p>
+      <strong>Poridhi.io</strong> is a hands-on learning platform where you can learn DevOps, AWS, System Design, Docker, Kubernetes, and various other technologies through practical labs.
+    </p>
+  </section>
+
+  <!-- Login -->
+  <section id="login">
+    <h2>Login</h2>
+    <p>To access Poridhi.io, follow these steps:</p>
+    <ol class="step-list">
+      <li>Open your browser and go to: <strong>poridhi.io</strong></li>
+      <li>Click on the <strong>Login</strong> button</li>
+      <li>Select <strong>Login with Google</strong></li>
+      <li>Sign in with your Google account</li>
+      <li>Upon successful login, you will be redirected to the Landing Page</li>
+    </ol>
+  </section>
+
+  <!-- Landing Page -->
+  <section id="landing">
+    <h2>Landing Page Overview</h2>
+    <p>After logging in, you will arrive at the <strong>Landing Page</strong>. From here, you can access all the platform's features — Courses, Labs, My Courses, and AI Studio — all accessible from the top navigation bar.</p>
+    <div class="flow-box">
+      From the Landing Page you can navigate to any section of the platform using the <strong>Navbar</strong> at the top of the screen.
+    </div>
+  </section>
+
+  <!-- Navbar -->
+  <section id="navbar">
+    <h2>Navbar Navigation</h2>
+    <p>The Navbar contains the following options:</p>
+    <table>
+      <thead>
+        <tr><th>Menu Item</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>01. Courses</td><td>View all available courses</td></tr>
+        <tr><td>02. My Courses</td><td>View your purchased/enrolled courses</td></tr>
+        <tr><td>03. Labs</td><td>Access various Lab Groups for different courses</td></tr>
+        <tr><td>04. AI Studio</td><td>Access AI-powered tools</td></tr>
+      </tbody>
+    </table>
+    <div class="screenshot">
+      <div class="screenshot-label">📸 Navbar</div>
+      <img src="https://raw.githubusercontent.com/poridhiEng/lab-asset/refs/heads/main/lab%20instruction/navbar.png" alt="Navbar Screenshot"/>
+    </div>
+  </section>
+
+  <!-- Labs Section -->
+  <section id="labs">
+    <h2>Labs Section</h2>
+    <p>In the Labs section, you will find various <strong>Lab Groups</strong>. Each Lab Group contains multiple modules and labs.</p>
+    <h3>What you'll see on a Lab Group Card:</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-title">Course Name</div><div class="card-desc">Name of the Lab Group</div></div>
+      <div class="card"><div class="card-title">Total Modules</div><div class="card-desc">Number of modules included</div></div>
+      <div class="card"><div class="card-title">Total Labs</div><div class="card-desc">Total number of labs</div></div>
+      <div class="card"><div class="card-title">Duration</div><div class="card-desc">Estimated completion time</div></div>
+      <div class="card"><div class="card-title">Price</div><div class="card-desc">Cost in BDT</div></div>
+      <div class="card"><div class="card-title">Enter Lab Group</div><div class="card-desc">Button to enter the Lab Group</div></div>
+    </div>
+    <div class="screenshot">
+      <div class="screenshot-label">📸 Labs Section</div>
+      <img src="https://raw.githubusercontent.com/poridhiEng/lab-asset/refs/heads/main/lab%20instruction/lab%20section.png" alt="Labs Section Screenshot"/>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses">
+    <h2>Courses Section</h2>
+    <p>In the Courses section, you can view all available courses. Visit here to purchase or enroll in a course.</p>
+    <div class="screenshot">
+      <div class="screenshot-label">📸 Courses Section</div>
+      <img src="https://raw.githubusercontent.com/poridhiEng/lab-asset/refs/heads/main/lab%20instruction/all%20courses.png" alt="Courses Section Screenshot"/>
+    </div>
+  </section>
+
+  <!-- My Courses -->
+  <section id="mycourses">
+    <h2>My Courses Section</h2>
+    <p>In <strong>My Courses</strong>, you will find all your purchased and enrolled courses.</p>
+    <div class="screenshot">
+      <div class="screenshot-label">📸 My Courses Section</div>
+      <img src="https://raw.githubusercontent.com/poridhiEng/lab-asset/refs/heads/main/lab%20instruction/enrolled%20courses.png" alt="My Courses Screenshot"/>
+    </div>
+  </section>
+
+  <!-- Entering a Lab Group -->
+  <section id="entering">
+    <h2>Entering a Lab Group</h2>
+    <ol class="step-list">
+      <li>Select your desired Lab Group from the Labs section</li>
+      <li>Click the <strong>"Enter Lab Group"</strong> button</li>
+      <li>You will be redirected to the <strong>Modules page</strong> of that Lab Group</li>
+    </ol>
+    <h3>What you'll see on the Modules Page:</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-title">Module Name</div><div class="card-desc">e.g., Container Networking, AWS Networking</div></div>
+      <div class="card"><div class="card-title">Labs Count</div><div class="card-desc">Total number of labs in the module</div></div>
+      <div class="card"><div class="card-title">Duration</div><div class="card-desc">Estimated time to complete the module</div></div>
+      <div class="card"><div class="card-title">See All Labs</div><div class="card-desc">Click to view all labs in the module</div></div>
+    </div>
+    <div class="screenshot">
+      <div class="screenshot-label">📸 Modules Page</div>
+      <img src="https://raw.githubusercontent.com/poridhiEng/lab-asset/refs/heads/main/lab%20instruction/module%20page.png" alt="Modules Page Screenshot"/>
+    </div>
+  </section>
+
+  <!-- Selecting a Lab -->
+  <section id="selecting">
+    <h2>Selecting a Lab from Module</h2>
+    <p>Clicking on a module will display all available labs.</p>
+    <div class="screenshot">
+      <div class="screenshot-label">📸 Lab Card Overview</div>
+      <img src="https://raw.githubusercontent.com/poridhiEng/lab-asset/refs/heads/main/lab%20instruction/lab%20card.png" alt="Lab Card Screenshot"/>
+    </div>
+    <h3>What you'll see on a Lab Card:</h3>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Item</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Total Hour</td><td>Total time allocated for the lab</td></tr>
+        <tr><td>2</td><td>Remaining</td><td>Your remaining time</td></tr>
+        <tr><td>3</td><td>Lab Count</td><td>Number of attempts (e.g., 0/10, 1/10)</td></tr>
+        <tr><td>4</td><td>Lab Details</td><td>View detailed lab description</td></tr>
+        <tr><td>5</td><td>Start/Redo</td><td>Start a new lab or Redo a completed one</td></tr>
+        <tr><td>6</td><td>Difficulty Level</td><td>Beginner / Intermediate / Advanced</td></tr>
+        <tr><td>7</td><td>Time Per Lab</td><td>Time allocated per lab session</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Lab Interface -->
+  <section id="interface">
+    <h2>Lab Interface Overview</h2>
+    <p>Upon entering a lab, you will see the following interface:</p>
+    <div class="screenshot">
+      <div class="screenshot-label">📸 Lab Interface</div>
+      <img src="https://raw.githubusercontent.com/poridhiEng/lab-asset/refs/heads/main/lab%20instruction/lab%20interface.png" alt="Lab Interface Screenshot"/>
+    </div>
+    <div class="panel-split">
+      <div class="panel-box">
+        <h4>◧ Left Panel — Lab Instructions</h4>
+        <ul>
+          <li><strong>Lab Title</strong> — Name of the lab</li>
+          <li><strong>Overview</strong> — Brief description</li>
+          <li><strong>Architecture Diagram</strong> — System visualization</li>
+          <li><strong>Step-by-step Guide</strong> — Detailed instructions</li>
+        </ul>
+      </div>
+      <div class="panel-box">
+        <h4>◨ Right Panel — Dev Environment</h4>
+        <ul>
+          <li>This is where you perform your hands-on work</li>
+          <li>Terminal, VS Code, Load Balancer all accessible here</li>
+          <li>Activate your server to start working</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dev Environment -->
+  <section id="devenv">
+    <h2>Development Environment</h2>
+    <p>After activating the server, you'll have access to the following tools:</p>
+    <div class="screenshot">
+      <div class="screenshot-label">📸 Dev Environment</div>
+      <img src="https://raw.githubusercontent.com/poridhiEng/lab-asset/refs/heads/main/lab%20instruction/dev%20environment.png" alt="Dev Environment Screenshot"/>
+    </div>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Tool</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Load Balancer</td><td>Port forwarding — expose your application for external access</td></tr>
+        <tr><td>2</td><td>Terminal</td><td>Linux terminal — run your commands here</td></tr>
+        <tr><td>3</td><td>VS Code</td><td>Full-featured code editor — write and edit code here</td></tr>
+        <tr><td>4</td><td>Claude Code</td><td>Provided by Poridhi — access via terminal using the <code>claude</code> command</td></tr>
+        <tr><td>5</td><td>Cloud Tray</td><td>Manage cloud resources — AWS credentials appear here for AWS labs</td></tr>
+      </tbody>
+    </table>
+    <h3>Activating the Server</h3>
+    <ol class="step-list">
+      <li>Click the <strong>"Activate Server"</strong> button</li>
+      <li>Wait a moment for the server to initialize</li>
+      <li>Terminal and other tools will become accessible</li>
+      <li>For AWS labs, find your AWS credentials in the <strong>Cloud Tray</strong></li>
+    </ol>
+    <div class="screenshot">
+      <div class="screenshot-label">📸 Activate Server</div>
+      <img src="https://raw.githubusercontent.com/poridhiEng/lab-asset/refs/heads/main/lab%20instruction/activate%20server.png" alt="Activate Server Screenshot"/>
+    </div>
+  </section>
+
+  <!-- Tips -->
+  <section id="tips">
+    <h2>Tips</h2>
+    <ul class="tip-box">
+      <li>Each lab has a specific time allocation — try to complete within the given time</li>
+      <li>Read the lab instructions carefully before starting</li>
+      <li>Use AI Studio for help if you encounter problems</li>
+      <li>Practice by redoing labs to improve your skills</li>
+    </ul>
+  </section>
+
+  <!-- Support -->
+  <section id="support">
+    <h2>Support</h2>
+    <div class="support-box">
+      <p style="font-size:1rem;font-weight:600;">If you face any issues, please contact the <strong>Poridhi.io support team</strong>.</p>
+    </div>
+    <p style="margin-top:20px;font-size:0.82rem;color:rgba(196,181,253,0.5);text-align:center;font-style:italic;">
+      This manual is created to help users navigate the Poridhi.io platform and use labs effectively.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  &copy; Poridhi.io — User Manual &nbsp;|&nbsp; All rights reserved
+</footer>
+
+</body>
+</html>
